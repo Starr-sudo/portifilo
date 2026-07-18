@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Odejayi Oluwanifemi Aduraponmile — Cyber Security</title>
+<meta name="description" content="Portfolio of Odejayi Oluwanifemi Aduraponmile — Cyber Security student at LAUTECH. Secure application development, penetration testing, and hands-on security projects.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #08070c;
+    --bg-panel: #120f1a;
+    --bg-panel-hover: #17131f;
+    --border: #241f2e;
+    --border-bright: #352c44;
+    --text: #ece9f2;
+    --text-dim: #a89fc0;
+    --text-faint: #635a78;
+    --signal: #a259ff;
+    --signal-dim: #7c3aed;
+    --amber: #d94fd9;
+    --mono: 'JetBrains Mono', ui-monospace, monospace;
+    --sans: 'Inter', -apple-system, sans-serif;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(162, 89, 255, 0.035) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(162, 89, 255, 0.035) 1px, transparent 1px);
+    background-size: 48px 48px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 24px;
+    position: relative;
+    z-index: 1;
+  }
+
+  .statusbar {
+    border-bottom: 1px solid var(--border);
+    padding: 18px 0;
+  }
+  .statusbar .wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    letter-spacing: 0.02em;
+  }
+  .statusbar .dot {
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: var(--signal);
+    margin-right: 8px;
+    box-shadow: 0 0 8px var(--signal);
+    animation: pulse 2.4s ease-in-out infinite;
+  }
+  @keyframes pulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.4; }
+  }
+
+  .hero {
+    padding: 72px 0 56px;
+  }
+  .hero .eyebrow {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--signal);
+    letter-spacing: 0.04em;
+    margin-bottom: 20px;
+  }
+  .hero .eyebrow::before { content: '$ whoami'; display: block; color: var(--text-faint); margin-bottom: 4px; }
+
+  .hero h1 {
+    font-size: clamp(2.1rem, 6vw, 3.2rem);
+    font-weight: 800;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    margin-bottom: 20px;
+  }
+  .hero h1 span { color: var(--signal); }
+
+  .hero .bio {
+    font-size: 17px;
+    color: var(--text-dim);
+    max-width: 58ch;
+    margin-bottom: 28px;
+  }
+
+  .hero .meta-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-dim);
+    border: 1px solid var(--border-bright);
+    padding: 6px 12px;
+    border-radius: 3px;
+    background: var(--bg-panel);
+  }
+
+  .section {
+    padding: 48px 0;
+    border-top: 1px solid var(--border);
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 32px;
+  }
+  .section-head .path {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+  }
+  .section-head h2 {
+    font-size: 22px;
+    font-weight: 700;
+    letter-spacing: -0.01em;
+  }
+
+  .project {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    margin-bottom: 18px;
+    transition: border-color 0.2s ease, background 0.2s ease;
+  }
+  .project:hover {
+    border-color: var(--border-bright);
+    background: var(--bg-panel-hover);
+  }
+
+  .project-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 6px;
+  }
+  .project-title {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--text);
+  }
+  .project-role {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    margin-bottom: 14px;
+  }
+
+  .status-pill {
+    font-family: var(--mono);
+    font-size: 11px;
+    padding: 3px 9px;
+    border-radius: 20px;
+    white-space: nowrap;
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    flex-shrink: 0;
+  }
+  .status-pill.deployed { color: var(--signal); background: rgba(162,89,255,0.1); border: 1px solid rgba(162,89,255,0.3); }
+  .status-pill.active { color: var(--amber); background: rgba(217,79,217,0.1); border: 1px solid rgba(217,79,217,0.3); }
+  .status-pill::before { content: '●'; font-size: 8px; }
+
+  .project-desc {
+    color: var(--text-dim);
+    font-size: 15px;
+    margin-bottom: 16px;
+  }
+
+  .project-stack {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-bottom: 16px;
+  }
+  .stack-chip {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    padding: 3px 8px;
+    border-radius: 3px;
+  }
+
+  .project-metrics {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--signal-dim);
+    margin-bottom: 16px;
+    line-height: 1.7;
+  }
+  .project-metrics div::before { content: '› '; color: var(--text-faint); }
+
+  .project-links {
+    display: flex;
+    gap: 16px;
+    font-family: var(--mono);
+    font-size: 13px;
+  }
+  .project-links a {
+    color: var(--text);
+    text-decoration: none;
+    border-bottom: 1px solid var(--border-bright);
+    padding-bottom: 1px;
+    transition: color 0.15s ease, border-color 0.15s ease;
+  }
+  .project-links a:hover { color: var(--signal); border-color: var(--signal); }
+  .project-links .placeholder {
+    color: var(--text-faint);
+    border-bottom: 1px dashed var(--border);
+  }
+
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 32px 0 48px;
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--text-faint);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  footer a { color: var(--text-dim); text-decoration: none; }
+  footer a:hover { color: var(--signal); }
+
+  a:focus-visible, .project:focus-visible {
+    outline: 2px solid var(--signal);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .statusbar .dot { animation: none; }
+    html { scroll-behavior: auto; }
+  }
+
+  @media (max-width: 600px) {
+    .hero { padding: 48px 0 40px; }
+    .project-top { flex-direction: column; }
+  }
+</style>
+</head>
+<body>
+
+<div class="statusbar">
+  <div class="wrap">
+    <span><span class="dot"></span>SYSTEM ACTIVE</span>
+    <span id="clock">NIGERIA</span>
+  </div>
+</div>
+
+<div class="wrap">
+
+  <section class="hero">
+    <div class="eyebrow">Odejayi Oluwanifemi Aduraponmile</div>
+    <h1>Securing systems,<br><span>one real project at a time.</span></h1>
+    <p class="bio">
+      I'm a Cyber Security student at Ladoke Akintola University of Technology (LAUTECH), with a
+      growing passion for building secure, practical, and impactful technology. I've trained through
+      Tech4Dev in Cybersecurity and Software Development, and I'm currently in the Expadox Lab
+      Mentorship Program — I learn best by applying it through hands-on projects. I've led as both a
+      team lead and front-end developer on collaborative builds, and I'm continuously expanding into
+      secure application development and penetration testing.
+    </p>
+    <div class="meta-row">
+      <span class="tag">Cybersecurity</span>
+      <span class="tag">Penetration Testing</span>
+      <span class="tag">React</span>
+      <span class="tag">Docker</span>
+      <span class="tag">Linux · WSL</span>
+      <span class="tag">Git &amp; GitHub</span>
+      <span class="tag">GitHub: Starr-sudo</span>
+    </div>
+  </section>
+
+  <section class="section" id="projects">
+    <div class="section-head">
+      <span class="path">~/projects</span>
+      <h2>What I've built</h2>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-title">OpsShield</div>
+        <span class="status-pill active">in progress</span>
+      </div>
+      <div class="project-role">Security Team — Expadox Lab Capstone · Demo Day: Jul 30, 2026</div>
+      <p class="project-desc">
+        A simulated Series A startup security environment, built with a cross-functional team of
+        cybersecurity, DevOps, and cloud engineers. I'm working on ingesting AWS log sources
+        (CloudTrail, ALB, RDS, application logs) into a Wazuh SIEM, writing and testing detection
+        rules, and running SBOM/CVE tracking across the stack.
+      </p>
+      <div class="project-stack">
+        <span class="stack-chip">Wazuh</span>
+        <span class="stack-chip">AWS CloudTrail</span>
+        <span class="stack-chip">Trivy</span>
+        <span class="stack-chip">OWASP Dependency-Check</span>
+      </div>
+      <div class="project-links">
+        <span class="placeholder">repo private — in development</span>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-title">SecOpsAI</div>
+        <span class="status-pill deployed">shipped</span>
+      </div>
+      <div class="project-role">Team Member 2 — Data Engineer · Team DefenseGrid, Sub-Team 2</div>
+      <p class="project-desc">
+        Deployed an 8-service Docker Compose stack (Kafka, PostgreSQL, Redis, Prometheus, Grafana,
+        FastAPI, and more) and stress-tested it end to end. Wrote the full architecture documentation
+        so the rest of the team — and anyone after us — could actually understand how the pipeline
+        fits together.
+      </p>
+      <div class="project-stack">
+        <span class="stack-chip">Kafka</span>
+        <span class="stack-chip">Docker Compose</span>
+        <span class="stack-chip">PostgreSQL</span>
+        <span class="stack-chip">Prometheus + Grafana</span>
+        <span class="stack-chip">FastAPI</span>
+      </div>
+      <div class="project-metrics">
+        <div>50,000-record stress test at ~12,000 records/sec, zero errors</div>
+        <div>Full pipeline running in GitHub Codespaces after local Docker/WSL failures</div>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Adnanmardini/SecOpsAI" target="_blank" rel="noopener">Repository →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-title">Mother Watch</div>
+        <span class="status-pill deployed">shipped</span>
+      </div>
+      <div class="project-role">Women Techsters Bootcamp 5.1 — Capstone</div>
+      <p class="project-desc">
+        A maternal health companion app, built to give expecting mothers a simple way to track their
+        health and get AI-backed guidance. I led documentation for the team and contributed to the
+        Demo Day presentation.
+      </p>
+      <div class="project-stack">
+        <span class="stack-chip">React / Vite</span>
+        <span class="stack-chip">Firebase</span>
+        <span class="stack-chip">Gemini API</span>
+        <span class="stack-chip">Vercel</span>
+      </div>
+      <div class="project-links">
+        <a href="https://github.com/Starr-sudo/mother-watch" target="_blank" rel="noopener">Repository →</a>
+      </div>
+    </div>
+
+    <div class="project">
+      <div class="project-top">
+        <div class="project-title">SafeHaven</div>
+        <span class="status-pill deployed">shipped</span>
+      </div>
+      <div class="project-role">First independent project</div>
+      <p class="project-desc">
+        An AI-driven mental health support platform — my first project. Where the rest of this page
+        started: figuring out how to take an idea from concept to something that actually runs.
+      </p>
+      <div class="project-links">
+        <a href="https://github.com/Starr-sudo/SafeHaven" target="_blank" rel="noopener">Repository →</a>
+      </div>
+    </div>
+
+  </section>
+
+  <footer>
+    <span>Odejayi Oluwanifemi Aduraponmile</span>
+    <span><a href="https://github.com/Starr-sudo" target="_blank" rel="noopener">github.com/Starr-sudo</a></span>
+  </footer>
+
+</div>
+
+</body>
+</html>
