@@ -4,7 +4,21 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Odejayi Oluwanifemi Aduraponmile — Cyber Security</title>
-<meta name="description" content="Portfolio of Odejayi Oluwanifemi Aduraponmile — Cyber Security student at LAUTECH. Secure application development, penetration testing, and hands-on security projects.">
+<meta name="description" content="Portfolio of Odejayi Oluwanifemi Aduraponmile — Cyber Security student at LAUTECH. SIEM detection, secure application development, and hands-on security projects including OpsShield, SecOpsAI, Mother Watch, and SafeHaven.">
+<meta name="theme-color" content="#08070c">
+
+<!-- Open Graph -->
+<meta property="og:title" content="Odejayi Oluwanifemi Aduraponmile — Cyber Security">
+<meta property="og:description" content="Cyber Security student at LAUTECH building real security and engineering projects: OpsShield, SecOpsAI, Mother Watch, and SafeHaven.">
+<meta property="og:type" content="website">
+
+<!-- Twitter -->
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Odejayi Oluwanifemi Aduraponmile — Cyber Security">
+<meta name="twitter:description" content="Cyber Security student at LAUTECH building real security and engineering projects.">
+
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' fill='%2308070c'/%3E%3Cpath d='M12 2 L20 6 V12 C20 17 16.5 20.5 12 22 C7.5 20.5 4 17 4 12 V6 Z' fill='none' stroke='%23a259ff' stroke-width='1.6'/%3E%3C/svg%3E">
+
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -26,7 +40,6 @@
   }
 
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html { scroll-behavior: smooth; }
 
   body {
@@ -49,45 +62,64 @@
     z-index: 0;
   }
 
-  .wrap {
-    max-width: 760px;
-    margin: 0 auto;
-    padding: 0 24px;
-    position: relative;
-    z-index: 1;
-  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
 
-  .statusbar {
+  .navbar {
+    position: sticky;
+    top: 0;
+    background: rgba(8, 7, 12, 0.85);
+    backdrop-filter: blur(10px);
     border-bottom: 1px solid var(--border);
-    padding: 18px 0;
+    z-index: 10;
   }
-  .statusbar .wrap {
+  .navbar .wrap {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-faint);
-    letter-spacing: 0.02em;
+    padding: 16px 24px;
   }
-  .statusbar .dot {
+  .navbar .brand {
+    font-family: var(--mono);
+    font-size: 13px;
+    color: var(--signal);
+    font-weight: 600;
+  }
+  .navbar nav {
+    display: flex;
+    gap: 22px;
+    font-family: var(--mono);
+    font-size: 12.5px;
+  }
+  .navbar nav a {
+    color: var(--text-dim);
+    text-decoration: none;
+    transition: color 0.15s ease;
+  }
+  .navbar nav a:hover { color: var(--signal); }
+  .navbar .status {
+    display: flex;
+    align-items: center;
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--text-faint);
+  }
+  .navbar .dot {
     display: inline-block;
     width: 7px;
     height: 7px;
     border-radius: 50%;
     background: var(--signal);
-    margin-right: 8px;
+    margin-right: 7px;
     box-shadow: 0 0 8px var(--signal);
     animation: pulse 2.4s ease-in-out infinite;
   }
-  @keyframes pulse {
-    0%, 100% { opacity: 1; }
-    50% { opacity: 0.4; }
+  @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.4; } }
+
+  @media (max-width: 640px) {
+    .navbar nav { display: none; }
   }
 
-  .hero {
-    padding: 72px 0 56px;
-  }
+  .hero { padding: 64px 0 56px; }
   .hero .eyebrow {
     font-family: var(--mono);
     font-size: 13px;
@@ -98,26 +130,17 @@
   .hero .eyebrow::before { content: '$ whoami'; display: block; color: var(--text-faint); margin-bottom: 4px; }
 
   .hero h1 {
-    font-size: clamp(2.1rem, 6vw, 3.2rem);
+    font-size: clamp(2rem, 6vw, 3rem);
     font-weight: 800;
     letter-spacing: -0.02em;
-    line-height: 1.1;
+    line-height: 1.12;
     margin-bottom: 20px;
   }
   .hero h1 span { color: var(--signal); }
 
-  .hero .bio {
-    font-size: 17px;
-    color: var(--text-dim);
-    max-width: 58ch;
-    margin-bottom: 28px;
-  }
+  .hero .bio { font-size: 16.5px; color: var(--text-dim); max-width: 60ch; margin-bottom: 24px; }
 
-  .hero .meta-row {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
+  .hero .meta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px; }
   .tag {
     font-family: var(--mono);
     font-size: 12px;
@@ -128,26 +151,88 @@
     background: var(--bg-panel);
   }
 
-  .section {
-    padding: 48px 0;
-    border-top: 1px solid var(--border);
+  .hero .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+  .btn {
+    font-family: var(--mono);
+    font-size: 13px;
+    padding: 10px 18px;
+    border-radius: 5px;
+    text-decoration: none;
+    transition: all 0.15s ease;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
   }
-  .section-head {
-    display: flex;
-    align-items: baseline;
-    gap: 12px;
-    margin-bottom: 32px;
+  .btn-primary {
+    background: var(--signal);
+    color: #08070c;
+    font-weight: 600;
   }
-  .section-head .path {
+  .btn-primary:hover { background: #b57aff; }
+  .btn-ghost {
+    border: 1px solid var(--border-bright);
+    color: var(--text);
+  }
+  .btn-ghost:hover { border-color: var(--signal); color: var(--signal); }
+
+  .section { padding: 48px 0; border-top: 1px solid var(--border); }
+  .section-head { display: flex; align-items: baseline; gap: 12px; margin-bottom: 32px; }
+  .section-head .path { font-family: var(--mono); font-size: 12px; color: var(--text-faint); }
+  .section-head h2 { font-size: 22px; font-weight: 700; letter-spacing: -0.01em; }
+
+  .skills-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+  @media (max-width: 600px) { .skills-grid { grid-template-columns: 1fr; } }
+  .skill-group {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 20px;
+  }
+  .skill-group h3 {
     font-family: var(--mono);
     font-size: 12px;
-    color: var(--text-faint);
+    color: var(--signal);
+    letter-spacing: 0.04em;
+    margin-bottom: 14px;
+    text-transform: uppercase;
   }
-  .section-head h2 {
-    font-size: 22px;
-    font-weight: 700;
-    letter-spacing: -0.01em;
+  .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
+  .skill-chip {
+    font-family: var(--mono);
+    font-size: 12.5px;
+    color: var(--text-dim);
+    background: rgba(255,255,255,0.02);
+    border: 1px solid var(--border);
+    padding: 5px 10px;
+    border-radius: 4px;
   }
+
+  .timeline { position: relative; padding-left: 28px; }
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 6px;
+    top: 6px;
+    bottom: 6px;
+    width: 1px;
+    background: var(--border-bright);
+  }
+  .timeline-item { position: relative; padding-bottom: 30px; }
+  .timeline-item:last-child { padding-bottom: 0; }
+  .timeline-item::before {
+    content: '';
+    position: absolute;
+    left: -28px;
+    top: 4px;
+    width: 11px;
+    height: 11px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--signal);
+  }
+  .timeline-role { font-size: 16px; font-weight: 700; color: var(--text); margin-bottom: 2px; }
+  .timeline-org { font-family: var(--mono); font-size: 12px; color: var(--text-faint); margin-bottom: 8px; }
+  .timeline-desc { font-size: 14.5px; color: var(--text-dim); }
 
   .project {
     background: var(--bg-panel);
@@ -157,29 +242,10 @@
     margin-bottom: 18px;
     transition: border-color 0.2s ease, background 0.2s ease;
   }
-  .project:hover {
-    border-color: var(--border-bright);
-    background: var(--bg-panel-hover);
-  }
-
-  .project-top {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 16px;
-    margin-bottom: 6px;
-  }
-  .project-title {
-    font-size: 18px;
-    font-weight: 700;
-    color: var(--text);
-  }
-  .project-role {
-    font-family: var(--mono);
-    font-size: 12px;
-    color: var(--text-faint);
-    margin-bottom: 14px;
-  }
+  .project:hover { border-color: var(--border-bright); background: var(--bg-panel-hover); }
+  .project-top { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; margin-bottom: 6px; }
+  .project-title { font-size: 18px; font-weight: 700; color: var(--text); }
+  .project-role { font-family: var(--mono); font-size: 12px; color: var(--text-faint); margin-bottom: 14px; }
 
   .status-pill {
     font-family: var(--mono);
@@ -196,18 +262,8 @@
   .status-pill.active { color: var(--amber); background: rgba(217,79,217,0.1); border: 1px solid rgba(217,79,217,0.3); }
   .status-pill::before { content: '●'; font-size: 8px; }
 
-  .project-desc {
-    color: var(--text-dim);
-    font-size: 15px;
-    margin-bottom: 16px;
-  }
-
-  .project-stack {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    margin-bottom: 16px;
-  }
+  .project-desc { color: var(--text-dim); font-size: 15px; margin-bottom: 16px; }
+  .project-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 16px; }
   .stack-chip {
     font-family: var(--mono);
     font-size: 11px;
@@ -217,34 +273,83 @@
     padding: 3px 8px;
     border-radius: 3px;
   }
-
-  .project-metrics {
-    font-family: var(--mono);
-    font-size: 12.5px;
-    color: var(--signal-dim);
-    margin-bottom: 16px;
-    line-height: 1.7;
-  }
+  .project-metrics { font-family: var(--mono); font-size: 12.5px; color: var(--signal-dim); margin-bottom: 16px; line-height: 1.7; }
   .project-metrics div::before { content: '› '; color: var(--text-faint); }
 
-  .project-links {
-    display: flex;
-    gap: 16px;
-    font-family: var(--mono);
-    font-size: 13px;
-  }
-  .project-links a {
+  .project-links { display: flex; flex-wrap: wrap; gap: 16px; font-family: var(--mono); font-size: 13px; }
+  .project-links a, .project-links button {
     color: var(--text);
     text-decoration: none;
     border-bottom: 1px solid var(--border-bright);
     padding-bottom: 1px;
     transition: color 0.15s ease, border-color 0.15s ease;
+    background: none;
+    border-left: none; border-right: none; border-top: none;
+    font-family: var(--mono);
+    font-size: 13px;
+    cursor: pointer;
   }
-  .project-links a:hover { color: var(--signal); border-color: var(--signal); }
-  .project-links .placeholder {
-    color: var(--text-faint);
-    border-bottom: 1px dashed var(--border);
+  .project-links a:hover, .project-links button:hover { color: var(--signal); border-color: var(--signal); }
+  .project-links .placeholder { color: var(--text-faint); border-bottom: 1px dashed var(--border); }
+
+  .modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(4, 3, 7, 0.75);
+    backdrop-filter: blur(4px);
+    z-index: 100;
+    padding: 24px;
+    overflow-y: auto;
   }
+  .modal-overlay.open { display: flex; align-items: flex-start; justify-content: center; }
+  .modal-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border-bright);
+    border-radius: 8px;
+    max-width: 640px;
+    width: 100%;
+    padding: 32px;
+    margin-top: 40px;
+    position: relative;
+  }
+  .modal-close {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    background: none;
+    border: 1px solid var(--border-bright);
+    color: var(--text-dim);
+    width: 30px;
+    height: 30px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 16px;
+    line-height: 1;
+  }
+  .modal-close:hover { color: var(--signal); border-color: var(--signal); }
+  .modal-box h3 { font-size: 22px; font-weight: 700; margin-bottom: 4px; padding-right: 40px; }
+  .modal-box .modal-sub { font-family: var(--mono); font-size: 12px; color: var(--text-faint); margin-bottom: 24px; }
+  .modal-box h4 {
+    font-family: var(--mono);
+    font-size: 12px;
+    color: var(--signal);
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    margin: 20px 0 8px;
+  }
+  .modal-box h4:first-of-type { margin-top: 0; }
+  .modal-box p { color: var(--text-dim); font-size: 14.5px; margin-bottom: 4px; }
+
+  .contact-box {
+    background: var(--bg-panel);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 32px;
+    text-align: center;
+  }
+  .contact-box p { color: var(--text-dim); margin-bottom: 20px; }
+  .contact-links { display: flex; justify-content: center; gap: 14px; flex-wrap: wrap; }
 
   footer {
     border-top: 1px solid var(--border);
@@ -260,28 +365,32 @@
   footer a { color: var(--text-dim); text-decoration: none; }
   footer a:hover { color: var(--signal); }
 
-  a:focus-visible, .project:focus-visible {
-    outline: 2px solid var(--signal);
-    outline-offset: 2px;
-  }
+  a:focus-visible, button:focus-visible, .project:focus-visible { outline: 2px solid var(--signal); outline-offset: 2px; }
 
   @media (prefers-reduced-motion: reduce) {
-    .statusbar .dot { animation: none; }
+    .navbar .dot { animation: none; }
     html { scroll-behavior: auto; }
   }
 
   @media (max-width: 600px) {
-    .hero { padding: 48px 0 40px; }
+    .hero { padding: 40px 0 40px; }
     .project-top { flex-direction: column; }
+    .modal-box { padding: 24px; }
   }
 </style>
 </head>
 <body>
 
-<div class="statusbar">
+<div class="navbar">
   <div class="wrap">
-    <span><span class="dot"></span>SYSTEM ACTIVE</span>
-    <span id="clock">NIGERIA</span>
+    <span class="brand">OOA_</span>
+    <nav>
+      <a href="#skills">Skills</a>
+      <a href="#experience">Experience</a>
+      <a href="#projects">Projects</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <span class="status"><span class="dot"></span>ACTIVE</span>
   </div>
 </div>
 
@@ -300,12 +409,106 @@
     </p>
     <div class="meta-row">
       <span class="tag">Cybersecurity</span>
+      <span class="tag">Front-End Development</span>
       <span class="tag">Penetration Testing</span>
       <span class="tag">React</span>
       <span class="tag">Docker</span>
       <span class="tag">Linux · WSL</span>
       <span class="tag">Git &amp; GitHub</span>
-      <span class="tag">GitHub: Starr-sudo</span>
+    </div>
+    <div class="cta-row">
+      <a href="#projects" class="btn btn-primary">View Projects</a>
+      <a href="#contact" class="btn btn-ghost">Get in Touch</a>
+      <a href="https://github.com/Starr-sudo" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+    </div>
+  </section>
+
+  <section class="section" id="skills">
+    <div class="section-head">
+      <span class="path">~/skills</span>
+      <h2>What I work with</h2>
+    </div>
+    <div class="skills-grid">
+      <div class="skill-group">
+        <h3>Security</h3>
+        <div class="skill-list">
+          <span class="skill-chip">SIEM (Wazuh)</span>
+          <span class="skill-chip">Penetration Testing</span>
+          <span class="skill-chip">Vulnerability Scanning</span>
+          <span class="skill-chip">SBOM &amp; CVE Tracking</span>
+          <span class="skill-chip">OWASP Top 10</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Engineering &amp; Infra</h3>
+        <div class="skill-list">
+          <span class="skill-chip">Docker</span>
+          <span class="skill-chip">Linux</span>
+          <span class="skill-chip">WSL</span>
+          <span class="skill-chip">VirtualBox</span>
+          <span class="skill-chip">React</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Tools &amp; Workflow</h3>
+        <div class="skill-list">
+          <span class="skill-chip">Git &amp; GitHub</span>
+          <span class="skill-chip">GitHub Codespaces</span>
+          <span class="skill-chip">Trivy</span>
+          <span class="skill-chip">Technical Documentation</span>
+        </div>
+      </div>
+      <div class="skill-group">
+        <h3>Collaboration</h3>
+        <div class="skill-list">
+          <span class="skill-chip">Team Leadership</span>
+          <span class="skill-chip">Front-End Development</span>
+          <span class="skill-chip">Cross-Functional Teams</span>
+          <span class="skill-chip">Presentation Delivery</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="experience">
+    <div class="section-head">
+      <span class="path">~/experience</span>
+      <h2>Where I've worked</h2>
+    </div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-role">Security Team Member</div>
+        <div class="timeline-org">OpsShield · Expadox Lab Mentorship Program</div>
+        <div class="timeline-desc">
+          Worked within a cross-functional team simulating a startup security environment — SIEM
+          detection engineering with Wazuh, SBOM generation, CVE scanning with Trivy, license
+          extraction, and pen test scoping.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Data Engineer — Team Member 2, Sub-Team 2</div>
+        <div class="timeline-org">SecOpsAI · Team DefenseGrid</div>
+        <div class="timeline-desc">
+          Deployed and stress-tested an 8-service Docker Compose stack, wrote end-to-end architecture
+          documentation, and helped resolve environment issues that were blocking the wider team.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Front-End Developer &amp; Documentation Lead</div>
+        <div class="timeline-org">Mother Watch · Women Techsters Bootcamp 5.1</div>
+        <div class="timeline-desc">
+          Led documentation across the capstone and co-built all four deliverables: proposal,
+          documentation, live deployment, and Demo Day presentation.
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-role">Front-End Developer</div>
+        <div class="timeline-org">SafeHaven — First Project</div>
+        <div class="timeline-desc">
+          Built an AI-driven mental health support platform independently — the project that started
+          the rest of this list.
+        </div>
+      </div>
     </div>
   </section>
 
@@ -318,14 +521,13 @@
     <div class="project">
       <div class="project-top">
         <div class="project-title">OpsShield</div>
-        <span class="status-pill active">in progress</span>
+        <span class="status-pill deployed">shipped</span>
       </div>
-      <div class="project-role">Security Team — Expadox Lab Capstone · Demo Day: Jul 30, 2026</div>
+      <div class="project-role">Security Team — Expadox Lab Capstone</div>
       <p class="project-desc">
         A simulated Series A startup security environment, built with a cross-functional team of
-        cybersecurity, DevOps, and cloud engineers. I'm working on ingesting AWS log sources
-        (CloudTrail, ALB, RDS, application logs) into a Wazuh SIEM, writing and testing detection
-        rules, and running SBOM/CVE tracking across the stack.
+        cybersecurity, DevOps, and cloud engineers — from SIEM detection to CVE tracking and pen test
+        scoping.
       </p>
       <div class="project-stack">
         <span class="stack-chip">Wazuh</span>
@@ -334,7 +536,9 @@
         <span class="stack-chip">OWASP Dependency-Check</span>
       </div>
       <div class="project-links">
-        <span class="placeholder">repo private — in development</span>
+        <button onclick="openModal('opsshield')">Case Study →</button>
+        <a href="https://github.com/Adnanmardini/OppShield" target="_blank" rel="noopener">Team Repo →</a>
+        <a href="https://github.com/Starr-sudo/OppShield" target="_blank" rel="noopener">My Fork →</a>
       </div>
     </div>
 
@@ -346,9 +550,7 @@
       <div class="project-role">Team Member 2 — Data Engineer · Team DefenseGrid, Sub-Team 2</div>
       <p class="project-desc">
         Deployed an 8-service Docker Compose stack (Kafka, PostgreSQL, Redis, Prometheus, Grafana,
-        FastAPI, and more) and stress-tested it end to end. Wrote the full architecture documentation
-        so the rest of the team — and anyone after us — could actually understand how the pipeline
-        fits together.
+        FastAPI, and more) and stress-tested it end to end.
       </p>
       <div class="project-stack">
         <span class="stack-chip">Kafka</span>
@@ -359,9 +561,9 @@
       </div>
       <div class="project-metrics">
         <div>50,000-record stress test at ~12,000 records/sec, zero errors</div>
-        <div>Full pipeline running in GitHub Codespaces after local Docker/WSL failures</div>
       </div>
       <div class="project-links">
+        <button onclick="openModal('secopsai')">Case Study →</button>
         <a href="https://github.com/Adnanmardini/SecOpsAI" target="_blank" rel="noopener">Repository →</a>
       </div>
     </div>
@@ -371,11 +573,10 @@
         <div class="project-title">Mother Watch</div>
         <span class="status-pill deployed">shipped</span>
       </div>
-      <div class="project-role">Women Techsters Bootcamp 5.1 — Capstone</div>
+      <div class="project-role">Front-End Developer &amp; Documentation Lead · Women Techsters Bootcamp 5.1</div>
       <p class="project-desc">
-        A maternal health companion app, built to give expecting mothers a simple way to track their
-        health and get AI-backed guidance. I led documentation for the team and contributed to the
-        Demo Day presentation.
+        A maternal health companion app giving expecting mothers a simple way to track their health
+        and get AI-backed guidance.
       </p>
       <div class="project-stack">
         <span class="stack-chip">React / Vite</span>
@@ -384,6 +585,7 @@
         <span class="stack-chip">Vercel</span>
       </div>
       <div class="project-links">
+        <button onclick="openModal('motherwatch')">Case Study →</button>
         <a href="https://github.com/Starr-sudo/mother-watch" target="_blank" rel="noopener">Repository →</a>
       </div>
     </div>
@@ -393,24 +595,117 @@
         <div class="project-title">SafeHaven</div>
         <span class="status-pill deployed">shipped</span>
       </div>
-      <div class="project-role">First independent project</div>
+      <div class="project-role">Front-End Developer · First independent project</div>
       <p class="project-desc">
-        An AI-driven mental health support platform — my first project. Where the rest of this page
-        started: figuring out how to take an idea from concept to something that actually runs.
+        An AI-driven mental health support platform — my first project, and where this whole path
+        started.
       </p>
       <div class="project-links">
+        <button onclick="openModal('safehaven')">Case Study →</button>
         <a href="https://github.com/Starr-sudo/SafeHaven" target="_blank" rel="noopener">Repository →</a>
       </div>
     </div>
 
   </section>
 
+  <section class="section" id="contact">
+    <div class="section-head">
+      <span class="path">~/contact</span>
+      <h2>Get in touch</h2>
+    </div>
+    <div class="contact-box">
+      <p>Open to paid SIWES placements and opportunities in cybersecurity and secure application development.</p>
+      <div class="contact-links">
+        <a href="mailto:ponmileodejayi@gmail.com" class="btn btn-primary">Email Me →</a>
+        <a href="https://github.com/Starr-sudo" target="_blank" rel="noopener" class="btn btn-ghost">GitHub ↗</a>
+      </div>
+    </div>
+  </section>
+
   <footer>
     <span>Odejayi Oluwanifemi Aduraponmile</span>
-    <span><a href="https://github.com/Starr-sudo" target="_blank" rel="noopener">github.com/Starr-sudo</a></span>
+    <span><a href="mailto:ponmileodejayi@gmail.com">ponmileodejayi@gmail.com</a></span>
   </footer>
 
 </div>
+
+<div class="modal-overlay" id="modal-opsshield" onclick="closeModalOnOverlay(event, 'opsshield')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('opsshield')">✕</button>
+    <h3>OpsShield</h3>
+    <div class="modal-sub">Security Team · Expadox Lab Capstone</div>
+    <h4>Problem</h4>
+    <p>A simulated Series A startup needed visibility into its AWS environment and a handle on its software supply chain risk — no existing detection pipeline or dependency tracking.</p>
+    <h4>Approach</h4>
+    <p>Worked within a cross-functional team to ingest AWS log sources (CloudTrail, ALB, RDS, application logs) into a Wazuh SIEM and build detection rules. Ran SBOM generation and CVE scanning with Trivy, extracted license data, and produced a combined CVE tracking report. Also scoped a pen test document aligned to OWASP Top 10 and OWASP ASVS.</p>
+    <h4>Outcome</h4>
+    <p>Delivered as a working capstone with merged pull requests across detection engineering and dependency-tracking stages, presented on Demo Day.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-secopsai" onclick="closeModalOnOverlay(event, 'secopsai')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('secopsai')">✕</button>
+    <h3>SecOpsAI</h3>
+    <div class="modal-sub">Data Engineer · Team DefenseGrid, Sub-Team 2</div>
+    <h4>Problem</h4>
+    <p>The team needed a reliable, observable data pipeline that could handle real-world load without silently dropping records.</p>
+    <h4>Approach</h4>
+    <p>Deployed an 8-service Docker Compose stack — Kafka, PostgreSQL, Redis, Prometheus, Grafana, and FastAPI among others — after working around local Docker/WSL failures by moving the environment to GitHub Codespaces. Ran a 50,000-record stress test and wrote end-to-end architecture documentation for the team.</p>
+    <h4>Outcome</h4>
+    <p>Achieved ~12,000 records/sec throughput with zero errors, and left behind documentation the rest of the team could actually build on.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-motherwatch" onclick="closeModalOnOverlay(event, 'motherwatch')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('motherwatch')">✕</button>
+    <h3>Mother Watch</h3>
+    <div class="modal-sub">Front-End Developer &amp; Documentation Lead · Women Techsters Bootcamp 5.1</div>
+    <h4>Problem</h4>
+    <p>Expecting mothers often lack a simple, accessible way to track their health and get timely guidance.</p>
+    <h4>Approach</h4>
+    <p>Built a maternal health companion app with React (Vite) and Firebase, using the Gemini API for AI-backed guidance, deployed on Vercel. Led documentation for the team.</p>
+    <h4>Outcome</h4>
+    <p>Co-built all four capstone deliverables — proposal, documentation, live deployment, and Demo Day presentation.</p>
+  </div>
+</div>
+
+<div class="modal-overlay" id="modal-safehaven" onclick="closeModalOnOverlay(event, 'safehaven')">
+  <div class="modal-box">
+    <button class="modal-close" onclick="closeModal('safehaven')">✕</button>
+    <h3>SafeHaven</h3>
+    <div class="modal-sub">Front-End Developer · First independent project</div>
+    <h4>Problem</h4>
+    <p>Access to mental health support can be limited, especially for people who aren't ready or able to reach a professional right away.</p>
+    <h4>Approach</h4>
+    <p>Built an AI-driven mental health support platform independently — the first time taking a project from idea to something that actually runs, without a team or mentor guiding each step.</p>
+    <h4>Outcome</h4>
+    <p>Shipped as a working platform and became the starting point for everything that followed — SecOpsAI, Mother Watch, and OpsShield.</p>
+  </div>
+</div>
+
+<script>
+  function openModal(id) {
+    document.getElementById('modal-' + id).classList.add('open');
+    document.body.style.overflow = 'hidden';
+  }
+  function closeModal(id) {
+    document.getElementById('modal-' + id).classList.remove('open');
+    document.body.style.overflow = '';
+  }
+  function closeModalOnOverlay(event, id) {
+    if (event.target.id === 'modal-' + id) closeModal(id);
+  }
+  document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+      document.querySelectorAll('.modal-overlay.open').forEach(function(m) {
+        m.classList.remove('open');
+      });
+      document.body.style.overflow = '';
+    }
+  });
+</script>
 
 </body>
 </html>
